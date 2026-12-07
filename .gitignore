@@ -1,0 +1,13 @@
+# Downloaded Lichess games and extracted events (re-create with the commands in README.md)
+data/
+
+# Generated files
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.pdf
+poster/build/
+__pycache__/
+*.pyc

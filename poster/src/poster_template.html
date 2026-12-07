@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SketchTree research poster</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Inter+Tight:wght@700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1757ac}a:hover{color:#0f4a96}
+</style>
+</helmet>
+<div style="width: 4608px; height: 3456px; box-sizing: border-box; background: #ffffff; color: #111111; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="flex: 1; min-height: 0; box-sizing: border-box; padding: 88px 96px 72px; display: flex; flex-direction: column; gap: 56px">
+
+<header style="display: grid; grid-template-columns: minmax(0, 1fr) 940px; gap: 96px; align-items: stretch; padding-bottom: 48px; border-bottom: 6px solid #111111">
+<div style="display: flex; flex-direction: column; justify-content: space-between; gap: 22px">
+<div style="font-size: 38px; line-height: 1.3; color: #5f5f5f"><b style="color: #111111">SketchTree</b>, a database systems project</div>
+<h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 128px; line-height: 1.02; font-weight: 800; letter-spacing: -0.03em">Opening Explorers in Megabytes, Not Terabytes</h1>
+<p style="margin: 0; font-size: 44px; line-height: 1.35; color: #333333; max-width: 3200px">Almost every entry in a chess opening database is a move played only once. We store those entries as a single yes/no fact and keep the answers players actually see.</p>
+<p style="margin: 0; font-size: 38px; line-height: 1.3; font-weight: 600; color: #111111">Ashutosh Kumar - CSE 532</p>
+</div>
+<div style="background: {{accent}}; color: #ffffff; padding: 44px 56px; display: flex; flex-direction: column; justify-content: center; gap: 18px">
+<div style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 236px; line-height: 0.84; font-weight: 800; letter-spacing: -0.04em">97%</div>
+<div style="font-size: 38px; line-height: 1.32">of the explorer’s entries are moves played <b>exactly once</b>, at every data size we tried.</div>
+</div>
+</header>
+
+<main style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 112px; align-items: start; flex: 1; min-height: 0">
+
+<section style="display: flex; flex-direction: column; gap: 30px">
+<div style="display: flex; align-items: center; gap: 26px">
+<div style="width: 84px; height: 84px; flex-shrink: 0; background: {{accent}}; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', Inter, sans-serif; font-size: 48px; font-weight: 800">1</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Background: the opening explorer</h2>
+</div>
+<p style="margin: 0; font-size: 34px; line-height: 1.45">When you study a chess position on Lichess, the <b>opening explorer</b> lists every move real players chose there, how often, and how those games ended. To answer instantly it keeps a counter for every (position, move) pair ever played. Lichess has billions of games; its compressed game archive alone is several terabytes.</p>
+<div style="border: 3px solid #111111; display: flex; flex-direction: column">
+<div style="background: #111111; color: #ffffff; padding: 18px 30px; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font-size: 30px"><b>Opening explorer: starting position</b><span>966,028 games</span></div>
+<div style="padding: 20px 30px 26px">
+<table style="width: 100%; border-collapse: collapse; font-size: 32px; font-variant-numeric: tabular-nums">
+<thead>
+<tr style="color: #5f5f5f; font-size: 26px">
+<th style="text-align: left; font-weight: 600; padding: 0 0 12px; border-bottom: 3px solid #111111">Move</th>
+<th style="text-align: right; font-weight: 600; padding: 0 0 12px; border-bottom: 3px solid #111111">Games</th>
+<th style="text-align: right; font-weight: 600; padding: 0 0 12px; border-bottom: 3px solid #111111">Share</th>
+<th style="text-align: left; font-weight: 600; padding: 0 0 12px 40px; border-bottom: 3px solid #111111">White wins · draw · Black wins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 13px 0; font-weight: 700; border-bottom: 1px solid #dcdcdc">1. e4</td>
+<td style="padding: 13px 0; text-align: right; border-bottom: 1px solid #dcdcdc">581,790</td>
+<td style="padding: 13px 0; text-align: right; border-bottom: 1px solid #dcdcdc">60.2%</td>
+<td style="padding: 13px 0 13px 40px; border-bottom: 1px solid #dcdcdc"><div style="display: flex; height: 44px; border: 2px solid #111111; overflow: hidden; font-size: 24px; font-weight: 700"><div style="width: 51%; box-sizing: border-box; background: #ffffff; display: flex; align-items: center; padding-left: 12px">51%</div><div style="width: 3.2%; background: #9a9a9a"></div><div style="width: 45.8%; box-sizing: border-box; background: #111111; color: #ffffff; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px">46%</div></div></td>
+</tr>
+<tr>
+<td style="padding: 13px 0; font-weight: 700; border-bottom: 1px solid #dcdcdc">1. d4</td>
+<td style="padding: 13px 0; text-align: right; border-bottom: 1px solid #dcdcdc">238,168</td>
+<td style="padding: 13px 0; text-align: right; border-bottom: 1px solid #dcdcdc">24.7%</td>
+<td style="padding: 13px 0 13px 40px; border-bottom: 1px solid #dcdcdc"><div style="display: flex; height: 44px; border: 2px solid #111111; overflow: hidden; font-size: 24px; font-weight: 700"><div style="width: 53%; box-sizing: border-box; background: #ffffff; display: flex; align-items: center; padding-left: 12px">53%</div><div style="width: 3.4%; background: #9a9a9a"></div><div style="width: 43.6%; box-sizing: border-box; background: #111111; color: #ffffff; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px">44%</div></div></td>
+</tr>
+<tr>
+<td style="padding: 13px 0; font-weight: 700; border-bottom: 1px solid #dcdcdc">1. e3</td>
+<td style="padding: 13px 0; text-align: right; border-bottom: 1px solid #dcdcdc">29,751</td>
+<td style="padding: 13px 0; text-align: right; border-bottom: 1px solid #dcdcdc">3.1%</td>
+<td style="padding: 13px 0 13px 40px; border-bottom: 1px solid #dcdcdc"><div style="display: flex; height: 44px; border: 2px solid #111111; overflow: hidden; font-size: 24px; font-weight: 700"><div style="width: 44.4%; box-sizing: border-box; background: #ffffff; display: flex; align-items: center; padding-left: 12px">44%</div><div style="width: 3%; background: #9a9a9a"></div><div style="width: 52.6%; box-sizing: border-box; background: #111111; color: #ffffff; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px">53%</div></div></td>
+</tr>
+<tr>
+<td style="padding: 13px 0; font-weight: 700; border-bottom: 1px solid #dcdcdc">1. c4</td>
+<td style="padding: 13px 0; text-align: right; border-bottom: 1px solid #dcdcdc">27,386</td>
+<td style="padding: 13px 0; text-align: right; border-bottom: 1px solid #dcdcdc">2.8%</td>
+<td style="padding: 13px 0 13px 40px; border-bottom: 1px solid #dcdcdc"><div style="display: flex; height: 44px; border: 2px solid #111111; overflow: hidden; font-size: 24px; font-weight: 700"><div style="width: 50.4%; box-sizing: border-box; background: #ffffff; display: flex; align-items: center; padding-left: 12px">50%</div><div style="width: 3.7%; background: #9a9a9a"></div><div style="width: 45.9%; box-sizing: border-box; background: #111111; color: #ffffff; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px">46%</div></div></td>
+</tr>
+<tr>
+<td style="padding: 13px 0; font-weight: 700; border-bottom: 1px solid #dcdcdc">1. Nf3</td>
+<td style="padding: 13px 0; text-align: right; border-bottom: 1px solid #dcdcdc">24,577</td>
+<td style="padding: 13px 0; text-align: right; border-bottom: 1px solid #dcdcdc">2.5%</td>
+<td style="padding: 13px 0 13px 40px; border-bottom: 1px solid #dcdcdc"><div style="display: flex; height: 44px; border: 2px solid #111111; overflow: hidden; font-size: 24px; font-weight: 700"><div style="width: 51.7%; box-sizing: border-box; background: #ffffff; display: flex; align-items: center; padding-left: 12px">52%</div><div style="width: 3.4%; background: #9a9a9a"></div><div style="width: 44.9%; box-sizing: border-box; background: #111111; color: #ffffff; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px">45%</div></div></td>
+</tr>
+<tr>
+<td colspan="4" style="padding: 16px 0 0; font-size: 28px; color: #5f5f5f">+ 15 more first moves, each played far less often</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p style="margin: 0; font-size: 30px; line-height: 1.4; color: #333333">Real numbers from our data. At the top of the tree, counts are large and well measured: two moves cover 85% of all games.</p>
+
+<div style="display: flex; align-items: center; gap: 26px; margin-top: 34px">
+<div style="width: 84px; height: 84px; flex-shrink: 0; background: {{accent}}; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', Inter, sans-serif; font-size: 48px; font-weight: 800">2</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">The problem: a tail of one-offs</h2>
+</div>
+<p style="margin: 0; font-size: 34px; line-height: 1.45">The table keeps a full 22-byte record for every (position, move) pair, however rarely it was played. Most games leave known theory within a few moves, so almost every record ends up saying only “this happened once.”</p>
+<div style="border-top: 6px solid #111111; padding-top: 22px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 34px; font-weight: 700">Where the 97 MB goes</div>
+<div style="font-size: 28px; color: #5f5f5f">Exact table for January 2013, split by how many games played each move</div>
+</div>
+@@STORAGE_BARS@@
+<p style="margin: 0; font-size: 30px; line-height: 1.4; color: #333333">The famous openings live in the bottom slivers: the 923 entries played 100+ times take under 0.1 MB. Almost all the space goes to moves nobody played twice.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+<div style="border-top: 6px solid #111111; padding-top: 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 60px; font-weight: 800; letter-spacing: -0.02em">97 MB → 738 MB</div>
+<div style="font-size: 30px; line-height: 1.35; color: #333333">Exact table as data grows from 1 to 6 months of games (37 → 263 MB even after zstd compression).</div>
+</div>
+<div style="border-top: 6px solid #111111; padding-top: 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 60px; font-weight: 800; letter-spacing: -0.02em">97% → 97%</div>
+<div style="font-size: 30px; line-height: 1.35; color: #333333">Share of one-off entries over the same growth. More games never shrinks the tail.</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 30px">
+<div style="display: flex; align-items: center; gap: 26px">
+<div style="width: 84px; height: 84px; flex-shrink: 0; background: {{accent}}; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', Inter, sans-serif; font-size: 48px; font-weight: 800">3</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Our idea: HeadBloom</h2>
+</div>
+<p style="margin: 0; font-size: 34px; line-height: 1.45">A popular move needs exact numbers: how many games, and who won. A one-off move needs one fact: <b>was it ever played?</b> So we keep the head in a small exact table and the tail in a <b>Bloom filter</b>, a compact yes/no memory of about 1–2 bytes per entry instead of 22.</p>
+<div style="position: relative; width: 1392px; height: 850px; flex-shrink: 0">
+@@ARROWS@@
+<div style="position: absolute; left: 316px; top: 0px; width: 760px; height: 110px; box-sizing: border-box; padding: 14px 24px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 3px solid #111111; font-size: 30px; line-height: 1.3"><span><b>A player opens a position</b><br>the explorer checks each legal move</span></div>
+<div style="position: absolute; left: 436px; top: 160px; width: 520px; height: 200px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; background: {{accent}}; color: #ffffff; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); font-family: 'Inter Tight', Inter, sans-serif; font-size: 38px; line-height: 1.1; font-weight: 800"><span>Popular<br>move?</span></div>
+<div style="position: absolute; left: 300px; top: 212px; width: 80px; text-align: center; font-size: 30px; line-height: 36px; font-weight: 700">yes</div>
+<div style="position: absolute; left: 1012px; top: 212px; width: 80px; text-align: center; font-size: 30px; line-height: 36px; font-weight: 700">no</div>
+<div style="position: absolute; left: 0px; top: 420px; width: 464px; height: 240px; box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; text-align: center; background: #111111; color: #ffffff; font-size: 30px; line-height: 1.3"><span><b style="font-size: 36px">Head: exact table</b><br>Real game count and win / draw / loss, for the moves people look at most.</span></div>
+<div style="position: absolute; left: 928px; top: 420px; width: 464px; height: 240px; box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 4px dashed #111111; font-size: 30px; line-height: 1.3"><span><b style="font-size: 36px">Tail: Bloom filter</b><br>Only remembers “was it ever played?” About 1–2 bytes per entry instead of 22.</span></div>
+<div style="position: absolute; left: 32px; top: 730px; width: 400px; height: 120px; box-sizing: border-box; padding: 14px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 3px solid #111111; font-size: 30px; line-height: 1.3"><span><b>Exact numbers</b><br>count and result</span></div>
+<div style="position: absolute; left: 496px; top: 730px; width: 400px; height: 120px; box-sizing: border-box; padding: 14px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 3px solid #111111; font-size: 30px; line-height: 1.3"><span><b>“Maybe played”</b><br>show it as 1 game</span></div>
+<div style="position: absolute; left: 960px; top: 730px; width: 400px; height: 120px; box-sizing: border-box; padding: 14px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 3px solid #111111; font-size: 30px; line-height: 1.3"><span><b>“Never played”</b><br>hide the move</span></div>
+</div>
+<div style="border-top: 6px solid #111111; padding-top: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 34px; font-weight: 700">How the Bloom filter answers</div>
+@@BITS@@
+<p style="margin: 0; font-size: 28px; line-height: 1.4; color: #333333">Each tail move blackens a few squares chosen by hashing (3 shown; we use about 6). A real move always finds its squares black, so it is <b>never hidden</b>. An unplayed move finds a white square, except by bad luck: a <b>phantom move</b>, about 1 in 75 at 9 bits per entry.</p>
+</div>
+
+<div style="display: flex; align-items: center; gap: 26px; margin-top: 34px">
+<div style="width: 84px; height: 84px; flex-shrink: 0; background: {{accent}}; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', Inter, sans-serif; font-size: 48px; font-weight: 800">4</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">How we tested it</h2>
+</div>
+<p style="margin: 0; font-size: 34px; line-height: 1.45"><b>966,028</b> Lichess games (Jan–Jun 2013), <b>33.6 million</b> entries. Two simulated users: one browses popular openings, one analyses their own game. Every method gets the same memory.</p>
+<div style="display: flex; flex-direction: column; border-top: 3px solid #111111">
+<div style="display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 28px; padding: 18px 0; border-bottom: 1px solid #dcdcdc; font-size: 30px; line-height: 1.35"><b>Top-K pruning</b><span style="color: #333333">Keep only the most-played entries; forget the rest.</span></div>
+<div style="display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 28px; padding: 18px 0; border-bottom: 1px solid #dcdcdc; font-size: 30px; line-height: 1.35"><b>Count-Min sketch</b><span style="color: #333333">Shared counters, plus our fix: a move can’t be played more often than its position.</span></div>
+<div style="display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 28px; padding: 18px 0; border-bottom: 1px solid #dcdcdc; font-size: 30px; line-height: 1.35"><b>Hybrid</b><span style="color: #333333">Exact head + Count-Min sketch for the tail, with the same fix.</span></div>
+<div style="display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 28px; padding: 18px 24px; background: {{accent}}; color: #ffffff; font-size: 30px; line-height: 1.35"><b>HeadBloom (ours)</b><span>Exact head + Bloom filter for the tail.</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+<div style="border-top: 6px solid #111111; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 32px; font-weight: 700">Top move right</div>
+<div style="font-size: 28px; line-height: 1.35; color: #333333">Does the most-played move match the real explorer?</div>
+</div>
+<div style="border-top: 6px solid #111111; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 32px; font-weight: 700">Phantom moves</div>
+<div style="font-size: 28px; line-height: 1.35; color: #333333">Moves shown that nobody ever played.</div>
+</div>
+<div style="border-top: 6px solid #111111; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 32px; font-weight: 700">Missing moves</div>
+<div style="font-size: 28px; line-height: 1.35; color: #333333">Real moves that silently disappear.</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 30px">
+<div style="display: flex; align-items: center; gap: 26px">
+<div style="width: 84px; height: 84px; flex-shrink: 0; background: {{accent}}; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', Inter, sans-serif; font-size: 48px; font-weight: 800">5</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Results</h2>
+</div>
+<p style="margin: 0; font-size: 34px; line-height: 1.45">Every method ran at 1–30 MB on 1, 2, 4 and 6 months of games. Plotted by <b>memory per stored entry</b>, all data sizes fall on one curve.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 44px; font-size: 30px; font-weight: 600">
+@@LEGEND@@
+</div>
+<div style="border-top: 6px solid #111111; padding-top: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 34px; font-weight: 700">Top move right (browsing users)</div>
+@@CHART_TOP1@@
+</div>
+<div style="border-top: 6px solid #111111; padding-top: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 34px; font-weight: 700">Phantom moves per query (browsing users)</div>
+@@CHART_PHANTOM@@
+</div>
+<div style="border-top: 6px solid #111111; padding-top: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 32px; font-weight: 700">At 9.7 MB, a tenth of the exact table (Jan 2013): browsing / analysis</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 30px; font-variant-numeric: tabular-nums">
+<thead>
+<tr style="color: #5f5f5f; font-size: 26px">
+<th style="text-align: left; font-weight: 600; padding: 0 0 12px; border-bottom: 3px solid #111111">Method</th>
+<th style="text-align: right; font-weight: 600; padding: 0 0 12px; border-bottom: 3px solid #111111">Top move right</th>
+<th style="text-align: right; font-weight: 600; padding: 0 0 12px; border-bottom: 3px solid #111111">Phantoms / query</th>
+<th style="text-align: right; font-weight: 600; padding: 0 0 12px; border-bottom: 3px solid #111111">Missing / query</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 14px 0; border-bottom: 1px solid #dcdcdc">Top-K pruning</td>
+<td style="padding: 14px 0; text-align: right; border-bottom: 1px solid #dcdcdc">81% / 32%</td>
+<td style="padding: 14px 0; text-align: right; border-bottom: 1px solid #dcdcdc">0 / 0</td>
+<td style="padding: 14px 0; text-align: right; border-bottom: 1px solid #dcdcdc">1.5 / 1.2</td>
+</tr>
+<tr>
+<td style="padding: 14px 0; border-bottom: 1px solid #dcdcdc">Count-Min + fix</td>
+<td style="padding: 14px 0; text-align: right; border-bottom: 1px solid #dcdcdc">70% / 24%</td>
+<td style="padding: 14px 0; text-align: right; border-bottom: 1px solid #dcdcdc">6.4 / 13.1</td>
+<td style="padding: 14px 0; text-align: right; border-bottom: 1px solid #dcdcdc">1.5 / 0.7</td>
+</tr>
+<tr>
+<td style="padding: 14px 0; border-bottom: 1px solid #dcdcdc">Hybrid + fix</td>
+<td style="padding: 14px 0; text-align: right; border-bottom: 1px solid #dcdcdc">80% / 29%</td>
+<td style="padding: 14px 0; text-align: right; border-bottom: 1px solid #dcdcdc">4.2 / 15.7</td>
+<td style="padding: 14px 0; text-align: right; border-bottom: 1px solid #dcdcdc">1.3 / 0.6</td>
+</tr>
+<tr style="background: {{accent}}; color: #ffffff; font-weight: 700">
+<td style="padding: 16px 14px">HeadBloom (ours)</td>
+<td style="padding: 16px 0; text-align: right">96% / 87%</td>
+<td style="padding: 16px 0; text-align: right">0.2 / 0.4</td>
+<td style="padding: 16px 14px 16px 0; text-align: right">0 / 0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background: #111111; color: #ffffff; padding: 44px 48px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 26px">
+<div style="width: 84px; height: 84px; flex-shrink: 0; background: #ffffff; color: #111111; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', Inter, sans-serif; font-size: 48px; font-weight: 800">6</div>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Takeaways</h2>
+</div>
+<p style="margin: 0; font-size: 34px; line-height: 1.42"><b>Explorers are mostly tail.</b> 97% of entries are moves played once, at every data size we tried.</p>
+<p style="margin: 0; font-size: 34px; line-height: 1.42"><b>Off-the-shelf sketches lose to simple pruning</b> because they invent phantom moves. Our consistency fix cuts their error 20×, but that is not enough.</p>
+<p style="margin: 0; font-size: 34px; line-height: 1.42"><b>HeadBloom</b> gets the top move right <b>87–96%</b> of the time at 12–18 bits per entry: <b>3.5–5× smaller</b> than the compressed exact table (≈63 bits). Below ≈5 bits per entry, simple Top-K wins.</p>
+<p style="margin: 0; font-size: 28px; line-height: 1.4; color: #cfcfcf">Limits: simulated users, 2013 games, one random seed per run.</p>
+</div>
+</section>
+</main>
+
+<footer style="display: flex; justify-content: space-between; gap: 64px; padding-top: 24px; border-top: 3px solid #111111; font-size: 28px; line-height: 1.4; color: #5f5f5f">
+<div>Data: 966,028 rated games from database.lichess.org (January–June 2013) · Code and paper: [YOUR REPO URL]</div>
+<div style="text-align: right">References: B. Bloom, CACM 1970 · G. Cormode &amp; S. Muthukrishnan, J. Algorithms 2005 · A. Zobrist, 1970 · lichess-org/lila-openingexplorer</div>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1757ac","options":["#1757ac","#0f5e57","#111111"]},"$preview":{"width":4608,"height":3456}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#1757ac' };
+  }
+}
+</script>
+</body>
+</html>

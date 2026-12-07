@@ -1,0 +1,196 @@
+% SketchTree -- workshop paper skeleton (IEEE two-column, 4--6 pages).
+% Compile on Overleaf (upload this folder plus ../figures) or locally with: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% Every \todo{} is something to replace. Numbers written as [X] are placeholders: never leave them in.
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,amsmath,amssymb,booktabs,xcolor,url}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\graphicspath{{../figures/}}
+
+\begin{document}
+
+\title{SketchTree: Opening Explorers in Megabytes, Not Terabytes}
+
+\author{\IEEEauthorblockN{\todo{Author 1}, \todo{Author 2}, \todo{Author 3}}
+\IEEEauthorblockA{\todo{Department, University}}}
+
+\maketitle
+
+\begin{abstract}
+Online chess platforms answer \emph{opening explorer} queries---for a position, how often each
+legal move was played and how those games ended---from exact per-position statistics over billions
+of games, a store that grows to terabytes. On up to 966{,}028 Lichess games (six months) we find
+that 97\% of entries describe (position, move) pairs played exactly once, a share that does not
+shrink as data grows, and that 93\% of entries are unique by ply~15. We evaluate approximate
+explorers on two models of real usage (browsing and game analysis) with user-facing metrics,
+including \emph{phantom moves}: moves shown but never played. Contrary to the intuition that
+frequency sketches suit this skewed workload, Count-Min variants lose to plain Top-$K$ pruning at
+every budget, even with a \emph{tree-consistent correction} that exploits the invariant
+$c(P)=\sum_m c(P,m)$ and cuts their error by 20$\times$. Across data sizes, accuracy collapses onto
+a single curve in \emph{bits per indexed entry}. Guided by the singleton tail, we propose
+\emph{HeadBloom}: exact counts for the head plus a Bloom filter recording only that a tail move was
+played. At 12--18 bits per entry, versus about 63 for the zstd-compressed exact table, HeadBloom
+matches the exact explorer's top move on 87--96\% of browsing queries (Top-$K$: about 80\%), never
+misses a played move, and shows under 0.7 phantom moves per query. Below about 5 bits per entry,
+Top-$K$ is preferable. \todo{update after E5--E10 (seeds, head/tail split).}
+\end{abstract}
+
+% ------------------------------------------------------------------------------------------------
+\section{Introduction}
+\todo{Paragraph 1: What an opening explorer is, who uses it (Lichess, chess.com), the two uses
+(browsing theory; per-move stats while analysing your own game). Include a screenshot-style
+figure of the explorer panel if space allows.}
+
+\todo{Paragraph 2: The cost. Exact storage grows linearly in distinct (position, move) pairs; cite
+the Lichess explorer documentation (database below roughly 3$\times$ compressed PGN) and the
+multi-TB PGN archive. Every new month adds [X] new entries (from E4).}
+
+\todo{Paragraph 3: Key observation from E1: the long tail. Most entries are singletons, the
+tree becomes unique after ply [X], but users' queries concentrate on [X].}
+
+\todo{Paragraph 4: Our question: how small can an explorer be before users notice?}
+
+\noindent\textbf{Contributions.}
+\begin{itemize}
+  \item The first characterization of opening-explorer data at scale (\S\ref{sec:char}).
+  \item A user-centric evaluation framework: two workloads and four metrics (\S\ref{sec:eval}).
+  \item \emph{Tree-consistent correction} for frequency sketches over game trees (\S\ref{sec:method}).
+  \item A negative result: generic frequency sketches lose to simple pruning on this workload
+        (\S\ref{sec:results}).
+  \item \emph{HeadBloom}, an exact-head/Bloom-tail structure that dominates at moderate budgets.
+\end{itemize}
+
+% ------------------------------------------------------------------------------------------------
+\section{Background and Related Work}\label{sec:related}
+\textbf{Opening explorers.} \todo{How Lichess's explorer is built: keys are position hashes (Zobrist
+\cite{zobrist1970}), values are W/D/L counts per move, filtered by rating band and speed
+\cite{lichess-explorer}. Opening books (Polyglot) store pruned move weights; that is our Top-$K$
+baseline.}
+
+\textbf{Chess game compression.} \todo{Lichess's move encoding \cite{lichess-compression}; it compresses
+\emph{games}, while we compress \emph{aggregated statistics}, which is a different problem.}
+
+\textbf{Frequency sketches.} \todo{Count-Min \cite{cormode2005cms}, conservative update
+\cite{estan2002}, Space-Saving / heavy hitters \cite{metwally2005}, learned frequency estimation
+\cite{hsu2019learned}, Bloom filters \cite{bloom1970}. None exploit hierarchical consistency
+constraints of a game tree. \todo{verify with a literature search, and cite any hierarchical/sketch
+consistency work you find, e.g.\ on dyadic ranges or hierarchical heavy hitters}.}
+
+\textbf{Approximate query processing.} \todo{Position against AQP \cite{chaudhuri2017aqp}: we trade
+accuracy for space on a specific, highly skewed workload.}
+
+% ------------------------------------------------------------------------------------------------
+\section{Characterizing Explorer Data}\label{sec:char}
+\todo{Dataset table: months used, games, events (plies $\le$ 50), distinct positions, distinct
+items, exact size. From characterize.py.}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\columnwidth]{growth.pdf}\hfill
+  \includegraphics[width=0.48\columnwidth]{singletons_by_ply.pdf}
+  \caption{Left: distinct (position, move) entries keep growing with games indexed
+  \todo{(fit exponent [X])}. Right: share of entries seen only once, by ply.}
+  \label{fig:char}
+\end{figure}
+
+\todo{Interpret Fig.~\ref{fig:char}: storage is dominated by the tail; the head is tiny but hot.
+Give the storage-by-frequency-bucket numbers.}
+
+% ------------------------------------------------------------------------------------------------
+\section{Approximate Explorers}\label{sec:method}
+\subsection{Problem statement}
+Let $\mathcal{G}$ be a multiset of games. For a position $P$ and legal move $m$, let
+$c(P,m)\in\mathbb{N}^3$ be the (White win, draw, Black win) counts of games in $\mathcal{G}$ that
+played $m$ at $P$ within the first $L$ plies, and $c(P)=\sum_m c(P,m)$. Given a memory budget $B$,
+build a structure $S$ with $|S|\le B$ that answers $\hat{c}(P,m)$ and $\hat{c}(P)$.
+
+\subsection{Structures}
+\todo{Exact (22 bytes/entry; also report the 35.4\,MB delta+zstd baseline), Top-$K$, Count-Min with
+vector cells (estimate = cell in the row with minimal total), Hybrid (exact heavy hitters + CMS for
+the tail). One paragraph each.}
+
+\subsection{HeadBloom}
+\todo{Motivation from \S\ref{sec:char}: tail entries are almost all singletons, so their only
+information is membership. Design: top-$K$ entries exact; all other move entries in a Bloom filter
+\cite{bloom1970} with $k \approx (m/n)\ln 2$ hashes; a tail hit returns the mean tail W/D/L vector.
+Errors are one-sided: false positives become phantom moves, and no played move is ever missing.
+Head/tail budget split (E5); per-outcome variant (E6).}
+
+\subsection{Tree-consistent correction}
+Count-Min only overestimates: $\hat{c}(P,m)\ge c(P,m)$. Since the true children sum to the parent,
+any surplus $\sum_m \hat{c}(P,m) - \hat{c}(P) > 0$ is pure error. Let $F$ be the moves the structure
+knows exactly. We find the smallest $\delta\ge 0$ with
+\begin{equation}
+  \sum_{m\notin F} \max\bigl(\min(\hat{c}(P,m),\hat{c}(P)) - \delta,\, 0\bigr) = \hat{c}(P) - \sum_{m\in F} c(P,m)
+\end{equation}
+and subtract $\delta$ from every non-exact child (``waterfill''), scaling each W/D/L vector
+proportionally. \todo{Explain why the uniform $\delta$ is natural: CMS collision noise is additive
+and roughly identically distributed across keys. Explain why exactness-awareness matters (our first
+version zeroed exact heavy moves). Complexity: $O(d\log d)$ per query, $d$ = legal moves.}
+
+\subsection{Extensions}
+\todo{Ply-stratified memory (E8); learned heavy-hitter oracle \cite{hsu2019learned} as future work.}
+
+% ------------------------------------------------------------------------------------------------
+\section{Evaluation Methodology}\label{sec:eval}
+\textbf{Workloads.} \todo{browse: popularity-weighted random walk, stop prob.\ $p$; analysis:
+uniform (game, ply). Justify both from how the Lichess UI uses the explorer.}
+
+\textbf{Metrics.} \todo{relative count error; top-1 agreement; phantom moves per query; missing
+moves; White-score error (pp) for moves with $\ge 20$ games. Argue why top-1 and phantoms are what
+users notice.}
+
+\textbf{Setup.} \todo{hardware, Python/NumPy versions, budgets 0.3--30\% of exact, CMS depth 4,
+seeds.}
+
+% ------------------------------------------------------------------------------------------------
+\section{Results}\label{sec:results}
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{tradeoff_browse.pdf}
+  \includegraphics[width=\textwidth]{tradeoff_analysis.pdf}
+  \caption{Accuracy vs.\ memory on the browse (top) and analysis (bottom) workloads.}
+  \label{fig:tradeoff}
+\end{figure*}
+
+\todo{Main tradeoff (Fig.~\ref{fig:tradeoff}): Count-Min loses to Top-$K$ everywhere because of
+phantom moves; HeadBloom dominates from about 3\% of exact size upward; Top-$K$ wins below that
+crossover. Table of the 10\% budget from README \S2.2.}
+
+\todo{E3 correction ablation: table of none / clip / waterfill at a fixed budget.}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{bits_per_entry_analysis.pdf}
+  \caption{Every (data size, budget) run from 1--6 months, plotted against bits per indexed entry.
+  Points from different data sizes fall on one curve per structure. Dashed: zstd-compressed exact
+  table (about 63 bits/entry).}
+  \label{fig:collapse}
+\end{figure}
+
+\todo{Scaling (Fig.~\ref{fig:collapse}, README \S2.4): exact storage grows linearly (97\,MB
+$\to$ 738\,MB raw, 37 $\to$ 263\,MB compressed, 1 $\to$ 6 months) and the singleton share stays at
+97\%. At fixed MB, HeadBloom degrades with data (analysis top-1 at 30\,MB: 100\% $\to$ 43\%), but in
+bits per entry all runs collapse. Interpretation: storage must scale with entries; HeadBloom lowers
+the constant from about 7.8 to 1.5--2.3 bytes per entry. Overlay the Bloom false-positive theory
+curve.}
+
+\todo{E5--E7 extensions and filters. E8 systems table: build time, query latency, merge cost.}
+
+% ------------------------------------------------------------------------------------------------
+\section{Discussion and Limitations}
+\todo{Workloads are models, not real query logs; sensitivity to $p$. Ply cutoff $L$. Hash
+collisions. Would Lichess actually deploy this? (Tiered design: sketch for the tail, exact for the
+head.)}
+
+\section{Conclusion}
+\todo{Three sentences: the long tail dominates storage; tree-consistent sketches recover most
+user-visible accuracy at a fraction of the size; exact storage is needed only for [X].}
+
+\section*{AI Use Statement}
+\todo{The course encourages AI; state how it was used (e.g., code scaffolding, editing).}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
